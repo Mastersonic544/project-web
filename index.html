@@ -1,14 +1,138 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <meta charset='utf-8'>
-    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
-    <title>Page Title</title>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <link rel='stylesheet' type='text/css' media='screen' href='main.css'>
-    <script src='main.js'></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Police - Accueil</title>
+    <!-- Lien vers la feuille de style externe principale (Méthode CSS 3) -->
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    
+    <!-- Section: En-tête de la page (Header) -->
+    <!-- Cette section est répétée sur toutes les pages pour une navigation cohérente. -->
+    <header>
+        <div class="container">
+            <!-- Logo du site, lien interne vers la page d'accueil -->
+            <a href="index.html" class="logo"><img src="media/logo.png" alt="Public Police"></a>
+            <!-- Navigation principale (liste non ordonnée) -->
+            <nav>
+                <ul>
+                    <!-- Liens de navigation internes -->
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="index.html#fonctionnement">Comment ça marche</a></li>
+                    <li><a href="index.html#faq">FAQ</a></li>
+                    <!-- Liens vers les pages d'authentification et de paramètres -->
+                    <li><a href="login.html">Mon Espace</a></li>
+                    <li><a href="settings.html">Paramètres</a></li>
+                    <!-- Lien d'auth dyn. injecté par router.js: logout ou S'inscrire -->
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section Hero: Titre accrocheur et description -->
+        <!-- Cette section présente le concept principal de l'application. -->
+        <section id="hero" class="container">
+            <!-- Titre principal de la page -->
+            <h1>Public Police: Votre rôle, notre sécurité.</h1>
+            <!-- Description courte de la mission de l'application -->
+            <p>Signalez les infractions mineures et participez activement à l'amélioration de la sécurité routière et publique. Ensemble, rendons nos rues plus sûres !</p>
+            <!-- Conteneur pour la vidéo explicative -->
+            <!-- Utilise une balise <video> comme élément requis -->
+            <div class="video-container">
+                <video controls src="media/WEK1DD6B760O5H02.mp4" poster="#">
+                    Votre navigateur ne supporte pas la balise vidéo.
+                </video>
+            </div>
+        </section>
+
+        <!-- Section "Comment ça marche": Étapes numérotées -->
+        <!-- Cette section explique le fonctionnement de l'application étape par étape. -->
+        <!-- Utilise une liste ordonnée (ol) comme élément requis. -->
+        <section id="fonctionnement" class="container card">
+            <h2>Comment ça marche ?</h2>
+            <ol>
+                <li><strong>Observez :</strong> Soyez témoin d'une infraction mineure (ex: feu rouge grillé, stationnement abusif).</li>
+                <li><strong>Signalez :</strong> Remplissez notre formulaire simple et sécurisé, en joignant une preuve (photo/vidéo).</li>
+                <li><strong>Vérification :</strong> Les autorités compétentes examinent votre signalement.</li>
+                <li><strong>Récompense :</strong> Si l'infraction est confirmée, recevez 20% du montant de l'amende.</li>
+            </ol>
+        </section>
+
+        <!-- Section Impact Social: Statistiques clés -->
+        <!-- Cette section met en avant l'impact positif de l'application avec des statistiques. -->
+        <!-- Utilise des articles (card-stat) pour présenter les données. -->
+        <section id="social-impact" class="container card">
+            <h2>Notre Impact Social</h2>
+            <p>Grâce à l'engagement citoyen, Public Police transforme la sécurité urbaine.</p>
+            <div class="stats">
+                <article class="card-stat">
+                    <h3>■ 500+</h3>
+                    <p>Signalements validés</p>
+                </article>
+                <article class="card-stat">
+                    <h3>■ 100K€+</h3>
+                    <p>Récompenses distribuées</p>
+                </article>
+                <article class="card-stat">
+                    <h3>■ 20%</h3>
+                    <p>Réduction des infractions</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section FAQ: Questions fréquemment posées avec détails escamotables -->
+        <!-- Cette section répond aux questions courantes des utilisateurs. -->
+        <!-- Utilise des balises <details> et <summary> pour un contenu escamotable. -->
+        <!-- Inclut des liens externes pour des informations complémentaires. -->
+        <section id="faq" class="container card">
+            <h2>Foire Aux Questions</h2>
+            <details>
+                <summary>Qu'est-ce que Public Police ?</summary>
+                <p>Public Police est une plateforme innovante qui permet aux citoyens de signaler des infractions mineures et d'être récompensés pour leur contribution à la sécurité publique.</p>
+            </details>
+            <details>
+                <summary>Comment sont traitées les informations que je soumets ?</summary>
+                <p>Toutes les informations sont transmises de manière sécurisée aux autorités compétentes qui procèdent à une vérification rigoureuse avant toute action.</p>
+            </details>
+            <details>
+                <summary>Mon signalement est-il anonyme ?</summary>
+                <p>Vous pouvez choisir de signaler de manière anonyme. Cependant, pour recevoir une récompense, une identification est nécessaire pour des raisons légales et administratives.</p>
+            </details>
+            <details>
+                <summary>Quels types d'infractions puis-je signaler ?</summary>
+                <p>Nous acceptons les signalements pour les infractions mineures telles que les feux rouges grillés, le stationnement interdit, les excès de vitesse légers, et d'autres incivilités routières.</p>
+            </details>
+            <details>
+                <summary>Comment puis-je récupérer ma récompense ?</summary>
+                <p>Si votre signalement est validé, vous recevrez un code unique par email. Ce code vous permettra de retirer votre récompense (20% de l'amende) dans un bureau de poste partenaire.</p>
+            </details>
+            <!-- Liens externes pertinents -->
+            <p>Pour plus d'informations sur le code de la route, consultez <a href="https://fr.wikipedia.org/wiki/Code_de_la_route_en_France" target="_blank">Wikipedia - Code de la route</a> ou le <a href="https://www.service-public.fr/" target="_blank">site du gouvernement (fictif)</a>.</p>
+        </section>
+    </main>
+
+    <!-- Section: Pied de page (Footer) -->
+    <!-- Cette section est répétée sur toutes les pages. -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Public Police. Tous droits réservés.</p>
+            <!-- Liens supplémentaires si nécessaire -->
+        </div>
+    </footer>
+    <!-- Script JavaScript pour la gestion du thème -->
+    <!-- Importe les fonctions loadTheme et toggleTheme de js/theme.js -->
+    <!-- Gère le chargement du thème au chargement du DOM et l'écouteur d'événements pour le basculement du thème. -->
+    <script type="module">
+        import { loadTheme } from './js/theme.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+    </script>
+    <!-- Charger le routeur pour initialiser les données et gérer la déconnexion -->
+    <script type="module" src="./js/router.js"></script>
 </body>
 </html>
