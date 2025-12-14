@@ -1,0 +1,566 @@
+/*
+ * Fichier: styles.css
+ * Description: Ce fichier contient les styles CSS globaux pour l'application Public Police.
+ * Il définit les variables de couleur pour les thèmes clair et sombre, les styles de base
+ * pour la typographie, les conteneurs, l'en-tête, le pied de page, les formulaires,
+ * les boutons, les tableaux, les cartes et le sélecteur de thème.
+ * Il inclut également des media queries pour la réactivité sur différents appareils.
+ *
+ * Méthodes CSS utilisées:
+ * 1. Styles externes (ce fichier): Utilisé pour la majorité des styles globaux et réutilisables.
+ * 2. Styles internes (<style> dans <head>): Utilisé dans admin-panel.html pour des styles spécifiques à l'administration.
+ * 3. Styles en ligne (via JavaScript): Utilisé dans theme.js pour des styles dynamiques sur header, main, footer.
+ */
+
+/*
+ * Section: Variables CSS
+ * Description: Définit les variables de couleur pour faciliter la gestion des thèmes clair et sombre.
+ * Ces variables sont utilisées à travers tout le fichier pour maintenir la cohérence visuelle.
+ */
+:root {
+    /* Couleurs claires */
+    --primary-blue: #2563eb; /* Bleu principal pour les éléments interactifs */
+    --primary-red: #dc2626; /* Rouge principal pour les alertes ou actions négatives */
+    --bg-primary: #FFFFFF; /* Couleur de fond principale */
+    --text-primary: #333333; /* Couleur de texte principale */
+    --accent-blue: #2563eb; /* Couleur d'accentuation bleue */
+    --success-green: #16a34a; /* Vert pour les messages de succès */
+    --alert-red: #dc2626; /* Rouge pour les messages d'erreur/alerte */
+    --pending-orange: #ea580c; /* Orange pour les statuts en attente */
+    --border-color: #e0e0e0; /* Couleur des bordures */
+    --shadow-color: rgba(0, 0, 0, 0.1); /* Couleur des ombres */
+    --card-bg: #FFFFFF; /* Couleur de fond des cartes */
+    --table-bg-even: #f8f8f8; /* Couleur de fond des lignes paires de tableau */
+}
+
+/*
+ * Section: Styles pour le mode sombre
+ * Description: Redéfinit les variables de couleur lorsque le corps a la classe 'dark-mode'.
+ * Cela permet de basculer facilement entre les thèmes clair et sombre.
+ */
+html[data-theme="dark"] {
+    --primary-blue: #3b82f6; /* Bleu principal en mode sombre */
+    --primary-red: #ef4444; /* Rouge principal en mode sombre */
+    --bg-primary: #1a1a1a; /* Couleur de fond principale en mode sombre */
+    --text-primary: #FFFFFF; /* Couleur de texte principale en mode sombre */
+    --accent-blue: #3b82f6; /* Couleur d'accentuation bleue en mode sombre */
+    --success-green: #22c55e; /* Vert de succès en mode sombre */
+    --alert-red: #ef4444; /* Rouge d'alerte en mode sombre */
+    --pending-orange: #f97316; /* Orange en attente en mode sombre */
+    --border-color: #444444; /* Couleur des bordures en mode sombre */
+    --shadow-color: rgba(0, 0, 0, 0.3); /* Couleur des ombres en mode sombre */
+    --card-bg: #333333; /* Couleur de fond des cartes en mode sombre */
+    --table-bg-even: #2a2a2a; /* Couleur de fond des lignes paires de tableau en mode sombre */
+}
+
+/*
+ * Section: Styles de base
+ * Description: Styles généraux appliqués au corps du document.
+ */
+body {
+    font-family: Arial, sans-serif; /* Police de caractères par défaut */
+    line-height: 1.6; /* Hauteur de ligne pour une meilleure lisibilité */
+    background-color: var(--bg-primary); /* Utilise la variable de couleur de fond */
+    color: var(--text-primary); /* Utilise la variable de couleur de texte */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transition douce pour le changement de thème */
+}
+
+/* Défilement fluide pour les liens internes */
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* Typographie améliorée */
+h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.75rem;
+}
+
+h3 {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.35;
+    margin-bottom: 0.5rem;
+}
+
+/*
+ * Section: Conteneurs
+ * Description: Définit un conteneur centré pour le contenu principal.
+ */
+.container {
+    max-width: 1200px; /* Largeur maximale du conteneur */
+    margin: 0 auto; /* Centre le conteneur horizontalement */
+    padding: 20px; /* Espacement interne */
+}
+
+/*
+ * Section: Header (En-tête)
+ * Description: Styles pour l'en-tête de la page, incluant la navigation et le logo.
+ */
+header {
+    background-color: var(--bg-primary); /* Couleur de fond de l'en-tête */
+    color: var(--text-primary); /* Couleur du texte de l'en-tête */
+    padding: 1rem 0; /* Espacement interne vertical */
+    border-bottom: 1px solid var(--border-color); /* Bordure inférieure */
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease; /* Transition pour le changement de thème */
+}
+
+header .container {
+    display: flex; /* Utilise flexbox pour l'alignement des éléments */
+    justify-content: space-between; /* Espace les éléments du logo et de la navigation */
+    align-items: center; /* Centre verticalement les éléments */
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+nav ul {
+    list-style: none; /* Supprime les puces de liste */
+    display: flex; /* Affiche les éléments de navigation en ligne */
+    align-items: center;
+    gap: 16px;
+}
+
+nav ul li {
+    margin: 0;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+nav ul li a {
+    color: var(--text-primary); /* Couleur des liens de navigation */
+    text-decoration: none; /* Supprime le soulignement */
+    font-weight: bold; /* Gras */
+    position: relative;
+    transition: color 0.3s ease; /* Transition pour la couleur */
+}
+
+nav ul li a:hover {
+    color: var(--primary-blue); /* Couleur au survol */
+}
+
+/* Effet hover de personnalité sur les items du nav */
+nav ul li:hover {
+    background-color: rgba(37, 99, 235, 0.08);
+    transform: translateY(-1px);
+}
+
+/* Soulignement animé pour les liens */
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    height: 2px;
+    width: 0;
+    background: var(--primary-blue);
+    transition: width 0.25s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.logo img {
+    display: block;
+    height: 100px;
+    width: auto;
+}
+
+.logo:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+/* Accentuer le header au survol pour plus de personnalité */
+header:hover { box-shadow: 0 6px 18px var(--shadow-color); }
+
+.logout-link {
+    background-color: var(--primary-red);
+    color: #fff !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--primary-red);
+    transition: transform 0.15s ease, filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.logout-link:hover {
+    background-color: #b91c1c; /* plus sombre */
+    border-color: #b91c1c;
+    transform: translateY(-1px);
+    filter: brightness(1.02);
+}
+
+.logout-link:active {
+    transform: translateY(0);
+}
+
+/* Bouton "S'inscrire" en style bleu primaire */
+.signup-link {
+    background-color: var(--primary-blue);
+    color: #fff !important;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--primary-blue);
+    transition: transform 0.15s ease, filter 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.signup-link:hover {
+    background-color: #1e40af;
+    border-color: #1e40af;
+    transform: translateY(-1px);
+    filter: brightness(1.02);
+}
+
+.signup-link:active {
+    transform: translateY(0);
+}
+
+/*
+ * Section: Footer (Pied de page)
+ * Description: Styles pour le pied de page de la page.
+ */
+footer {
+    background-color: var(--bg-primary); /* Couleur de fond du pied de page */
+    color: var(--text-primary); /* Couleur du texte du pied de page */
+    text-align: center; /* Texte centré */
+    padding: 1rem 0; /* Espacement interne vertical */
+    border-top: 1px solid var(--border-color); /* Bordure supérieure */
+    margin-top: 40px; /* Marge supérieure */
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; /* Transition pour le changement de thème */
+}
+
+footer p {
+    margin: 0; /* Supprime la marge par défaut du paragraphe */
+}
+
+/*
+ * Section: Formulaires
+ * Description: Styles généraux pour les éléments de formulaire.
+ */
+.form-group {
+    margin-bottom: 15px; /* Marge inférieure pour les groupes de formulaire */
+}
+
+.form-group label {
+    display: block; /* Affiche le label sur une nouvelle ligne */
+    margin-bottom: 5px; /* Marge inférieure pour le label */
+    font-weight: bold; /* Gras */
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group input[type="datetime-local"],
+.form-group select,
+.form-group textarea {
+    width: 100%; /* Prend toute la largeur disponible */
+    padding: 10px; /* Espacement interne */
+    border: 1px solid var(--border-color); /* Bordure */
+    border-radius: 5px; /* Coins arrondis */
+    background-color: var(--card-bg); /* Couleur de fond */
+    color: var(--text-primary); /* Couleur du texte */
+    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease; /* Transition pour le changement de thème */
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group input[type="datetime-local"]:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-blue); /* Couleur de la bordure au focus */
+    outline: none; /* Supprime le contour par défaut */
+}
+
+/*
+ * Section: Boutons
+ * Description: Styles pour les boutons principaux et secondaires.
+ */
+.btn {
+    display: inline-block; /* Affiche le bouton en ligne */
+    padding: 10px 20px; /* Espacement interne */
+    border-radius: 5px; /* Coins arrondis */
+    text-decoration: none; /* Supprime le soulignement */
+    font-weight: bold; /* Gras */
+    cursor: pointer; /* Curseur pointeur au survol */
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; /* Transition pour le changement de thème */
+}
+
+.btn-primary {
+    background-color: var(--primary-blue); /* Couleur de fond du bouton principal */
+    color: #FFFFFF; /* Couleur du texte du bouton principal */
+    border: 1px solid var(--primary-blue); /* Bordure du bouton principal */
+}
+
+.btn-primary:hover {
+    background-color: #1e40af; /* Couleur de fond au survol */
+    border-color: #1e40af; /* Couleur de la bordure au survol */
+}
+
+.btn-secondary {
+    background-color: transparent; /* Fond transparent pour le bouton secondaire */
+    color: var(--primary-blue); /* Couleur du texte du bouton secondaire */
+    border: 1px solid var(--primary-blue); /* Bordure du bouton secondaire */
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-blue); /* Couleur de fond au survol */
+    color: #FFFFFF; /* Couleur du texte au survol */
+}
+
+/*
+ * Section: Tableaux
+ * Description: Styles généraux pour les tableaux.
+ */
+.table {
+    width: 100%; /* Prend toute la largeur disponible */
+    border-collapse: collapse; /* Fusionne les bordures des cellules */
+    margin-top: 20px; /* Marge supérieure */
+    background-color: var(--card-bg); /* Couleur de fond du tableau */
+    color: var(--text-primary); /* Couleur du texte du tableau */
+    border: 1px solid var(--border-color); /* Bordure du tableau */
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; /* Transition pour le changement de thème */
+}
+
+.table th,
+.table td {
+    padding: 12px 15px; /* Espacement interne des cellules */
+    border: 1px solid var(--border-color); /* Bordure des cellules */
+    text-align: left; /* Alignement du texte à gauche */
+}
+
+.table th {
+    background-color: var(--primary-blue); /* Couleur de fond des en-têtes de tableau */
+    color: #FFFFFF; /* Couleur du texte des en-têtes de tableau */
+}
+
+.table tbody tr:nth-child(even) {
+    background-color: var(--table-bg-even); /* Couleur de fond des lignes paires */
+}
+
+/*
+ * Section: Cartes (Cards)
+ * Description: Styles pour les éléments de type "carte".
+ */
+.card {
+    background-color: var(--card-bg); /* Couleur de fond de la carte */
+    border: 1px solid var(--border-color); /* Bordure de la carte */
+    border-radius: 8px; /* Coins arrondis */
+    box-shadow: 0 4px 8px var(--shadow-color); /* Ombre portée */
+    padding: 20px; /* Espacement interne */
+    margin-bottom: 20px; /* Marge inférieure */
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease; /* Transition pour le changement de thème */
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px var(--shadow-color);
+}
+
+/* Cartes statistiques (page d'accueil) */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.card-stat {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    text-align: center;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.card-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 16px var(--shadow-color);
+}
+
+/* Conteneur vidéo responsive */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/*
+ * Section: Theme Switch (Sélecteur de thème)
+ * Description: Styles pour le composant de basculement de thème.
+ */
+
+/* Styles pour les curseurs arrondis */
+.slider.round {
+    border-radius: 20px; /* Bordures arrondies */
+}
+
+.slider.round:before {
+    border-radius: 50%; /* Cercle parfait */
+}
+
+/* Switch grande taille pour les paramètres */
+.switch.switch-lg {
+    width: 56px;
+    height: 28px;
+}
+
+.switch.switch-lg .slider {
+    border-radius: 28px;
+}
+
+.switch.switch-lg .slider:before {
+    height: 24px;
+    width: 24px;
+    left: 2px;
+    bottom: 2px;
+}
+
+.switch.switch-lg input:checked + .slider:before {
+    transform: translateX(28px);
+}
+
+/* Mise en page du formulaire de signalement */
+.report-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.report-form {
+    display: block;
+}
+
+.infraction-list .note {
+    margin-top: 10px;
+    color: var(--text-primary);
+    opacity: 0.8;
+}
+
+/* Wrapper table responsive */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Variantes de boutons utilisées dans l'admin */
+.btn-success {
+    background-color: var(--success-green);
+    color: #fff;
+    border: 1px solid var(--success-green);
+}
+
+.btn-success:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    background-color: var(--alert-red);
+    color: #fff;
+    border: 1px solid var(--alert-red);
+}
+
+.btn-danger:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/*
+ * Section: Media Queries
+ * Description: Styles réactifs pour adapter la mise en page à différentes tailles d'écran.
+ */
+
+/* Mobile (320px - 767px) */
+@media (max-width: 767px) {
+    .container {
+        padding: 15px; /* Réduit l'espacement interne sur mobile */
+    }
+
+    header .container {
+        flex-direction: column; /* Empile les éléments de l'en-tête verticalement */
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column; /* Empile les éléments de navigation verticalement */
+        margin-top: 10px; /* Marge supérieure */
+        gap: 8px;
+    }
+
+    nav ul li {
+        margin: 5px 0; /* Espacement vertical entre les éléments de navigation */
+    }
+
+    .theme-switch-wrapper {
+        margin-top: 10px; /* Marge supérieure */
+        margin-left: 0; /* Supprime la marge gauche */
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .report-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablette (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .container {
+        max-width: 720px; /* Largeur maximale du conteneur sur tablette */
+    }
+
+    nav ul li {
+        margin-left: 15px; /* Réduit l'espacement entre les éléments de navigation */
+    }
+}
+
+/* Desktop (1024px+) */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 960px; /* Largeur maximale du conteneur sur desktop */
+    }
+}
+
+/* Large (1440px+) */
+@media (min-width: 1440px) {
+    .container {
+        max-width: 1300px; /* Largeur maximale du conteneur sur grand écran */
+    }
+}

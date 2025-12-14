@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Métadonnées de la page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Police - Connexion/Inscription</title>
+    <!-- Lien vers la feuille de style principale (méthode CSS 1: stylesheet externe) -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- En-tête de la page, commun à toutes les pages -->
+    <!-- Contient le logo et la navigation principale -->
+    <header>
+        <div class="container">
+            <!-- Logo du site, lien interne vers la page d'accueil -->
+            <a href="index.html" class="logo"><img src="media/logo.png" alt="Public Police"></a>
+            <!-- Navigation principale (liste non ordonnée) -->
+            <nav>
+                <ul>
+                    <!-- Liens internes vers les différentes sections du site -->
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="login.html">Mon Espace</a></li>
+                    <li><a href="settings.html">Paramètres</a></li>
+                    <!-- Lien d'auth dyn. injecté par router.js: logout ou S'inscrire -->
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section principale pour la connexion et l'inscription -->
+        <section class="card">
+            <h2>Connexion / Inscription</h2>
+            <!-- Boutons pour basculer entre les formulaires de connexion et d'inscription -->
+            <div class="form-toggle">
+                <button id="show-login" class="btn btn-primary">Connexion</button>
+                <button id="show-register" class="btn btn-secondary">Inscription</button>
+            </div>
+
+            <!-- Formulaire de Connexion (élément de formulaire) -->
+            <form id="login-form" class="form-container">
+                <h3>Se connecter</h3>
+                <!-- Message d'erreur pour la connexion -->
+                <div id="login-error-message" class="error-message" style="display:none;"></div>
+                <div class="form-group">
+                    <label for="login-email">Email :</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe :</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Connexion</button>
+            </form>
+
+            <!-- Formulaire d'Inscription (élément de formulaire) -->
+            <form id="register-form" class="form-container" style="display:none;">
+                <h3>S'inscrire</h3>
+                <!-- Message d'erreur pour l'inscription -->
+                <div id="register-error-message" class="error-message" style="display:none;"></div>
+                <div class="form-group">
+                    <label for="register-email">Email :</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mot de passe :</label>
+                    <input type="password" id="register-password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirmer le mot de passe :</label>
+                    <input type="password" id="confirm-password" name="confirm-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">S'inscrire</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pied de page, commun à toutes les pages -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Public Police. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript pour la gestion de l'authentification, du thème et l'interaction des formulaires -->
+    <!-- Utilise la méthode CSS 3: styles dynamiques via JavaScript (pour les messages d'erreur) -->
+    <script type="module">
+        // Importation des fonctions de routage et d'authentification
+        import { login, signup, redirectByRole } from './js/router.js';
+        import { loadTheme } from './js/theme.js';
+
+        // Récupération des éléments du DOM
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const showLoginBtn = document.getElementById('show-login');
+        const showRegisterBtn = document.getElementById('show-register');
+        const loginErrorMessage = document.getElementById('login-error-message');
+        const registerErrorMessage = document.getElementById('register-error-message');
+
+        // Fonction pour afficher les messages d'erreur
+        function displayErrorMessage(element, message) {
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        // Fonction pour cacher les messages d'erreur
+        function hideErrorMessage(element) {
+            element.style.display = 'none';
+            element.textContent = '';
+        }
+
+        // Gestion du basculement entre les formulaires de connexion et d'inscription
+        showLoginBtn.addEventListener('click', function() {
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+            showLoginBtn.classList.add('btn-primary');
+            showLoginBtn.classList.remove('btn-secondary');
+            showRegisterBtn.classList.add('btn-secondary');
+            showRegisterBtn.classList.remove('btn-primary');
+            hideErrorMessage(loginErrorMessage);
+            hideErrorMessage(registerErrorMessage);
+        });
+
+        showRegisterBtn.addEventListener('click', function() {
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+            showRegisterBtn.classList.add('btn-primary');
+            showRegisterBtn.classList.remove('btn-secondary');
+            showLoginBtn.classList.add('btn-secondary');
+            showLoginBtn.classList.remove('btn-primary');
+            hideErrorMessage(loginErrorMessage);
+            hideErrorMessage(registerErrorMessage);
+        });
+
+        // Charger le thème persistant
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+        });
+
+        // Gestion de la soumission du formulaire de connexion
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Empêche le rechargement de la page
+            hideErrorMessage(loginErrorMessage);
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const user = login(email, password); // Appel de la fonction de connexion
+            if (user) {
+                redirectByRole(); // Redirection selon le rôle de l'utilisateur
+            } else {
+                displayErrorMessage(loginErrorMessage, 'Email ou mot de passe incorrect.');
+            }
+        });
+
+        // Gestion de la soumission du formulaire d'inscription
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Empêche le rechargement de la page
+            hideErrorMessage(registerErrorMessage);
+
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            // Validation de la correspondance des mots de passe
+            if (password !== confirmPassword) {
+                displayErrorMessage(registerErrorMessage, 'Les mots de passe ne correspondent pas.');
+                return;
+            }
+
+            try {
+                // Inscription de l'utilisateur avec email, mot de passe et date d'inscription
+                signup({ email, password, dateInscription: new Date().toISOString().split('T')[0] });
+                redirectByRole(); // Redirection après inscription réussie
+            } catch (error) {
+                displayErrorMessage(registerErrorMessage, error.message);
+            }
+        });
+    </script>
+</body>
+</html>

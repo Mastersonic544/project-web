@@ -1,0 +1,62 @@
+[
+    {
+        "id": 1,
+        "userId": 2,
+        "type": "Feu rouge grillé",
+        "date": "2025-11-20",
+        "heure": "14:30",
+        "localisation": "Rue de la Paix",
+        "description": "Peugeot 308 noire",
+        "preuve": "",
+        "statut": "en attente",
+        "codeRetrait": ""
+    },
+    {
+        "id": 2,
+        "userId": 3,
+        "type": "Stationnement interdit",
+        "date": "2025-11-19",
+        "heure": "10:00",
+        "localisation": "Avenue des Champs-Élysées",
+        "description": "Renault Clio grise sur passage piéton",
+        "preuve": "",
+        "statut": "approuvé",
+        "codeRetrait": "CODE001"
+    },
+    {
+        "id": 3,
+        "userId": 2,
+        "type": "Excès de vitesse",
+        "date": "2025-11-18",
+        "heure": "08:15",
+        "localisation": "Boulevard Saint-Germain",
+        "description": "BMW Série 3 blanche, environ 70km/h en zone 50",
+        "preuve": "",
+        "statut": "rejeté",
+        "codeRetrait": ""
+    },
+    {
+        "id": 4,
+        "userId": 3,
+        "type": "Téléphone au volant",
+        "date": "2025-11-17",
+        "heure": "16:45",
+        "localisation": "Place de la Concorde",
+        "description": "Conducteur d'une Citroën C3 bleue utilisant son téléphone",
+        "preuve": "",
+        "statut": "en attente",
+        "codeRetrait": ""
+    },
+    {
+        "id": 5,
+        "userId": 2,
+        "type": "Non-respect de priorité",
+        "date": "2025-11-16",
+        "heure": "11:20",
+        "localisation": "Carrefour de l'Odéon",
+        "description": "Moto Yamaha noire n'a pas respecté la priorité à droite",
+        "preuve": "",
+        "statut": "approuvé",
+        "codeRetrait": "CODE002"
+    }
+]

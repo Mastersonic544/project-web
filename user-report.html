@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Métadonnées de la page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Police - Signalement d'infraction</title>
+    <!-- Lien vers la feuille de style principale (méthode CSS 1: stylesheet externe) -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- En-tête de la page, commun à toutes les pages -->
+    <!-- Contient le logo, la navigation principale et le sélecteur de thème -->
+    <header>
+        <div class="container">
+            <!-- Logo du site, lien interne vers la page d'accueil -->
+            <a href="index.html" class="logo"><img src="media/logo.png" alt="Public Police"></a>
+            <!-- Navigation principale (liste non ordonnée) -->
+            <nav>
+                <ul>
+                    <!-- Liens internes vers les différentes sections du site -->
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="login.html">Mon Espace</a></li>
+                    <li><a href="settings.html">Paramètres</a></li>
+                    <!-- Lien d'auth dyn. injecté par router.js: logout ou S'inscrire -->
+                </ul>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section: Main Content - Formulaire de signalement et liste d'infractions -->
+    <main class="container">
+        <section class="card">
+            <h2>Signaler une infraction</h2>
+            <p>Veuillez remplir le formulaire ci-dessous pour signaler une infraction mineure.</p>
+
+            <div class="report-content">
+                <!-- Formulaire de signalement (élément requis: forms) -->
+                <form id="report-form" class="report-form">
+                    <div class="form-group">
+                        <label for="infraction-type">Type d'infraction :</label>
+                        <!-- Liste déroulante pour les types d'infraction (élément requis: lists) -->
+                        <select id="infraction-type" name="type" required>
+                            <option value="">-- Sélectionnez un type --</option>
+                            <option value="feu-rouge">Feu rouge grillé</option>
+                            <option value="stationnement-interdit">Stationnement interdit</option>
+                            <option value="exces-vitesse">Excès de vitesse</option>
+                            <option value="telephone-volant">Téléphone au volant</option>
+                            <option value="non-respect-priorite">Non-respect de priorité</option>
+                            <option value="autre">Autre (préciser dans la description)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date-time">Date et heure de l'infraction :</label>
+                        <input type="datetime-local" id="date-time" name="date_time" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Localisation de l'infraction :</label>
+                        <input type="text" id="location" name="location" placeholder="Ex: Rue de la Paix, Paris" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description de l'infraction :</label>
+                        <textarea id="description" name="description" rows="5" placeholder="Décrivez l'infraction et tout détail pertinent (marque, modèle, couleur du véhicule, etc.)"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="proof">Photo/Vidéo (preuve) :</label>
+                        <!-- Champ pour télécharger des fichiers (images/vidéos) -->
+                        <input type="file" id="proof" name="proof" accept="image/*,video/*">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer le signalement</button>
+                </form>
+
+                <!-- Section latérale pour la liste des infractions acceptées (élément requis: lists) -->
+                <aside class="infraction-list card">
+                    <h3>Types d'infractions acceptées :</h3>
+                    <ul>
+                        <li>Feu rouge grillé</li>
+                        <li>Stationnement interdit</li>
+                        <li>Excès de vitesse</li>
+                        <li>Téléphone au volant</li>
+                        <li>Non-respect de priorité</li>
+                        <li>Autres infractions mineures</li>
+                    </ul>
+                    <p class="note">Les signalements doivent être accompagnés de preuves visuelles claires.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page, commun à toutes les pages -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Public Police. Tous droits réservés.</p>
+        </div>
+    </footer>
+    <!-- Script JavaScript pour la gestion de l'authentification et du thème -->
+    <script type="module">
+        // Importation des fonctions nécessaires
+        import { isAuthenticated } from './js/router.js';
+        import { loadTheme, toggleTheme } from './js/theme.js';
+
+        // Vérifie si l'utilisateur est authentifié, sinon redirige vers la page de connexion
+        if (!isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Charge le thème au chargement du DOM (méthode CSS 3: styles dynamiques via JavaScript)
+            loadTheme();
+        });
+    </script>
+</body>
+</html>

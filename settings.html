@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Métadonnées de la page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Police - Paramètres</title>
+    <!-- Lien vers la feuille de style principale (méthode CSS 1: stylesheet externe) -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- En-tête de la page, commun à toutes les pages -->
+    <!-- Contient le logo et la navigation principale -->
+    <header>
+        <div class="container">
+            <!-- Logo du site, lien interne vers la page d'accueil -->
+            <a href="index.html" class="logo"><img src="media/logo.png" alt="Public Police"></a>
+            <!-- Navigation principale (liste non ordonnée) -->
+            <nav>
+                <ul>
+                    <!-- Liens internes vers les différentes sections du site -->
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="login.html">Mon Espace</a></li>
+                    <li><a href="settings.html">Paramètres</a></li>
+                    <!-- Lien d'auth dyn. injecté par router.js: logout ou S'inscrire -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Section principale pour les paramètres du compte -->
+        <section class="card">
+            <h2>Paramètres du compte</h2>
+
+            <!-- Sous-section pour les informations de profil (formulaire) -->
+            <h3>Informations du profil</h3>
+            <form>
+                <div class="form-group">
+                    <label for="profile-name">Nom :</label>
+                    <input type="text" id="profile-name" value="Jean Dupont">
+                </div>
+                <div class="form-group">
+                    <label for="profile-email">Email :</label>
+                    <input type="email" id="profile-email" value="jean@email.com">
+                </div>
+                <button type="submit" class="btn btn-primary">Mettre à jour le profil</button>
+            </form>
+
+            <!-- Sous-section pour les préférences (toggle de thème) -->
+            <h3>Préférences</h3>
+            <div class="form-group">
+                <label for="theme-toggle">Mode d'affichage :</label>
+                <!-- Interrupteur pour le mode sombre (méthode CSS 3: styles dynamiques via JavaScript) -->
+                <label class="switch switch-lg">
+                    <input type="checkbox" id="theme-toggle" role="switch" aria-checked="false" aria-label="Basculer le mode sombre">
+                    <span class="slider round"></span>
+                </label>
+                <span>Mode sombre</span>
+            </div>
+
+            <!-- Sous-section pour l'historique personnel (tableau) -->
+            <h3>Historique personnel</h3>
+            <!-- Tableau pour afficher les signalements de l'utilisateur -->
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID Signalement</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Statut</th>
+                        <th>Code de retrait</th>
+                    </tr>
+                </thead>
+                <!-- Corps du tableau où les données seront insérées par JavaScript -->
+                <tbody id="user-crimes-table-body">
+                    <!-- Les données des crimes de l'utilisateur seront chargées ici par JavaScript -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Pied de page, commun à toutes les pages -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Public Police. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript pour la gestion de l'authentification, du thème et de l'historique personnel -->
+    <script type="module">
+        // Importation des fonctions nécessaires
+        import { isAuthenticated } from './js/router.js';
+        import { toggleTheme, loadTheme, setTheme } from './js/theme.js';
+        import { getCrimesByUser } from './js/admin.js';
+
+        // Vérifie si l'utilisateur est authentifié, sinon redirige vers la page de connexion
+        if (!isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+
+        // Charger le thème dès le chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTheme();
+            const themeToggle = document.getElementById('theme-toggle');
+            if (themeToggle) {
+                const setAria = () => themeToggle.setAttribute('aria-checked', String(themeToggle.checked));
+                themeToggle.checked = document.body.classList.contains('dark-mode');
+                setAria();
+                themeToggle.addEventListener('change', () => {
+                    setTheme(themeToggle.checked ? 'dark' : 'light');
+                    setAria();
+                });
+            }
+
+            // Charger et afficher l'historique personnel
+            (async () => {
+                const tbody = document.getElementById('user-crimes-table-body');
+                if (!tbody) return;
+                const crimes = await getCrimesByUser();
+                tbody.innerHTML = '';
+                crimes.forEach(c => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${c.id}</td>
+                        <td>${c.type}</td>
+                        <td>${new Date(c.date).toLocaleDateString()}</td>
+                        <td>${c.status || c.statut || 'en attente'}</td>
+                        <td>${c.retrievalCode || c.codeRetrait || '-'}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            })();
+        });
+    </script>
+</body>
+</html>

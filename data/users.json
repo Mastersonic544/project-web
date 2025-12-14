@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "nom": "Admin",
+        "prenom": "Super",
+        "email": "admin@mail.com",
+        "password": "admin123",
+        "role": "admin",
+        "dateInscription": "2025-11-20"
+    },
+    {
+        "id": 2,
+        "nom": "Dupont",
+        "prenom": "Jean",
+        "email": "jean@mail.com",
+        "password": "123456",
+        "role": "user",
+        "dateInscription": "2025-11-20"
+    },
+    {
+        "id": 3,
+        "nom": "Martin",
+        "prenom": "Sophie",
+        "email": "sophie@mail.com",
+        "password": "654321",
+        "role": "user",
+        "dateInscription": "2025-11-20"
+    },
+    {
+        "id": 4,
+        "nom": "Benali",
+        "prenom": "Karim",
+        "email": "karim@mail.com",
+        "password": "pass123",
+        "role": "user",
+        "dateInscription": "2025-11-21"
+    }
+]
