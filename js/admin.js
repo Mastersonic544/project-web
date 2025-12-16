@@ -4,7 +4,7 @@
 // It interacts with localStorage for data persistence and uses imported functions for user authentication and data storage.
 
 import { getCurrentUser } from './router.js';
-import { loadFromLocalStorage, saveToLocalStorage } from './storage.js';
+import { loadFromLocalStorage, saveToLocalStorage, getUsers, initializeData } from './storage.js';
 
 /**
  * @typedef {Object} Crime
@@ -66,18 +66,49 @@ async function saveCrimes(crimes) {
  */
 async function loadCrimes(crimesToDisplay) {
     const tableBody = document.querySelector('#admin-crimes-table-body');
-    if (!tableBody) return;
+    if (!tableBody) {
+        console.warn('Table body element not found');
+        return;
+    }
 
     const crimes = crimesToDisplay || await getCrimes();
+    const users = getUsers();
+    
+    console.log('Loading crimes:', crimes);
+    console.log('Users:', users);
+    
     tableBody.innerHTML = ''; // Clear the table
 
     let pendingCount = 0;
     let approvedCount = 0;
     let rejectedCount = 0;
 
+    if (!crimes || crimes.length === 0) {
+        const emptyRow = tableBody.insertRow();
+        emptyRow.innerHTML = '<td colspan="6" style="text-align: center; padding: 20px; color: #999;">Aucun signalement pour le moment.</td>';
+    }
+
     crimes.forEach(crime => {
         const statusValue = normalizeStatus(crime.status || crime.statut);
-        const locationValue = crime.location || crime.localisation || '';
+        
+        // Get user information
+        const userId = crime.reporterId || crime.userId;
+        const reporterUser = users.find(u => String(u.id) === String(userId));
+        const userDisplay = reporterUser ? `${reporterUser.prenom} ${reporterUser.nom}` : `User#${userId}`;
+        
+        // Format date: combine date and time fields if available
+        let dateDisplay = '';
+        if (crime.date) {
+            const dateStr = crime.date;
+            const timeStr = crime.heure || '00:00';
+            try {
+                const dateObj = new Date(`${dateStr}T${timeStr}`);
+                dateDisplay = dateObj.toLocaleString('fr-FR');
+            } catch (e) {
+                dateDisplay = `${dateStr} ${timeStr}`;
+            }
+        }
+        
         const row = tableBody.insertRow();
         let statusClass = '';
         switch (statusValue) {
@@ -100,10 +131,10 @@ async function loadCrimes(crimesToDisplay) {
         // Buttons are disabled if the crime is not in 'pending' status.
         row.innerHTML = `
             <td>${crime.id}</td>
-            <td>${new Date(crime.date).toLocaleString()}</td>
+            <td>${dateDisplay}</td>
             <td>${crime.type}</td>
-            <td>${locationValue}</td>
-            <td><span class="${statusClass}">${statusValue}</span></td>
+            <td>${userDisplay}</td>
+            <td><span class="${statusClass}">${toFrenchStatus(statusValue)}</span></td>
             <td>
                 <button class="btn btn-success approve-btn" data-id="${crime.id}" ${statusValue !== 'pending' ? 'disabled' : ''}>Approuver</button>
                 <button class="btn btn-danger reject-btn" data-id="${crime.id}" ${statusValue !== 'pending' ? 'disabled' : ''}>Rejeter</button>
@@ -142,17 +173,25 @@ async function filterByStatus(status) {
 }
 
 /**
- * Searches the crime table by type or location.
+ * Searches the crime table by type, location, or user name.
  * Fetches all crimes, then filters them based on a case-insensitive search query, and reloads the table.
  * @param {string} query - The search query.
  */
 async function searchCrimes(query) {
     const allCrimes = await getCrimes();
+    const users = getUsers();
     const lowerCaseQuery = query.toLowerCase();
-    const searchedCrimes = allCrimes.filter(crime =>
-        (crime.type || '').toLowerCase().includes(lowerCaseQuery) ||
-        (crime.location || crime.localisation || '').toLowerCase().includes(lowerCaseQuery)
-    );
+    
+    const searchedCrimes = allCrimes.filter(crime => {
+        const userId = crime.reporterId || crime.userId;
+        const reporterUser = users.find(u => u.id === userId);
+        const userDisplay = reporterUser ? `${reporterUser.prenom} ${reporterUser.nom}` : `User#${userId}`;
+        
+        return (crime.type || '').toLowerCase().includes(lowerCaseQuery) ||
+               (crime.location || crime.localisation || '').toLowerCase().includes(lowerCaseQuery) ||
+               userDisplay.toLowerCase().includes(lowerCaseQuery) ||
+               String(crime.id).includes(lowerCaseQuery);
+    });
     loadCrimes(searchedCrimes);
 }
 
@@ -163,7 +202,7 @@ async function searchCrimes(query) {
  */
 async function approveCrime(crimeId) {
     let crimes = await getCrimes();
-    const crimeIndex = crimes.findIndex(c => c.id === crimeId);
+    const crimeIndex = crimes.findIndex(c => String(c.id) === String(crimeId));
 
     const currentStatus = normalizeStatus(crimes[crimeIndex]?.status || crimes[crimeIndex]?.statut);
     if (crimeIndex > -1 && currentStatus === 'pending') {
@@ -174,7 +213,7 @@ async function approveCrime(crimeId) {
         crimes[crimeIndex].retrievalCode = code;
         crimes[crimeIndex].codeRetrait = code;
         await saveCrimes(crimes);
-        loadCrimes(); // Refresh the table to reflect the change.
+        await loadCrimes(); // Refresh the table to reflect the change.
     }
 }
 
@@ -185,7 +224,7 @@ async function approveCrime(crimeId) {
  */
 async function rejectCrime(crimeId) {
     let crimes = await getCrimes();
-    const crimeIndex = crimes.findIndex(c => c.id === crimeId);
+    const crimeIndex = crimes.findIndex(c => String(c.id) === String(crimeId));
 
     const currentStatus = normalizeStatus(crimes[crimeIndex]?.status || crimes[crimeIndex]?.statut);
     if (crimeIndex > -1 && currentStatus === 'pending') {
@@ -194,7 +233,7 @@ async function rejectCrime(crimeId) {
         delete crimes[crimeIndex].retrievalCode; // Remove retrieval code if it exists.
         delete crimes[crimeIndex].codeRetrait;
         await saveCrimes(crimes);
-        loadCrimes(); // Refresh the table to reflect the change.
+        await loadCrimes(); // Refresh the table to reflect the change.
     }
 }
 
@@ -237,7 +276,7 @@ async function getCrimesByUser() {
         return [];
     }
     const allCrimes = await getCrimes();
-    return allCrimes.filter(crime => (crime.reporterId || crime.userId) === currentUser.id);
+    return allCrimes.filter(crime => String(crime.reporterId || crime.userId) === String(currentUser.id));
 }
 
 // Export functions for use in other modules.

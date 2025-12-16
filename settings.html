@@ -120,12 +120,28 @@
                 const crimes = await getCrimesByUser();
                 tbody.innerHTML = '';
                 crimes.forEach(c => {
+                    // Format date with time if available
+                    let dateDisplay = '';
+                    if (c.date) {
+                        const dateStr = c.date;
+                        const timeStr = c.heure || '00:00';
+                        try {
+                            const dateObj = new Date(`${dateStr}T${timeStr}`);
+                            dateDisplay = dateObj.toLocaleDateString('fr-FR');
+                        } catch (e) {
+                            dateDisplay = dateStr;
+                        }
+                    }
+
+                    const statusDisplay = c.status === 'approved' || c.statut === 'approuvé' ? 'approuvé' :
+                                        c.status === 'rejected' || c.statut === 'rejeté' ? 'rejeté' : 'en attente';
+                    
                     const tr = document.createElement('tr');
                     tr.innerHTML = `
                         <td>${c.id}</td>
                         <td>${c.type}</td>
-                        <td>${new Date(c.date).toLocaleDateString()}</td>
-                        <td>${c.status || c.statut || 'en attente'}</td>
+                        <td>${dateDisplay}</td>
+                        <td>${statusDisplay}</td>
                         <td>${c.retrievalCode || c.codeRetrait || '-'}</td>
                     `;
                     tbody.appendChild(tr);

@@ -97,8 +97,9 @@
     <!-- Script JavaScript pour la gestion de l'authentification et du thème -->
     <script type="module">
         // Importation des fonctions nécessaires
-        import { isAuthenticated } from './js/router.js';
+        import { isAuthenticated, getCurrentUser } from './js/router.js';
         import { loadTheme, toggleTheme } from './js/theme.js';
+        import { saveCrime } from './js/storage.js';
 
         // Vérifie si l'utilisateur est authentifié, sinon redirige vers la page de connexion
         if (!isAuthenticated()) {
@@ -108,6 +109,51 @@
         document.addEventListener('DOMContentLoaded', () => {
             // Charge le thème au chargement du DOM (méthode CSS 3: styles dynamiques via JavaScript)
             loadTheme();
+
+            // Gère la soumission du formulaire de signalement
+            const reportForm = document.getElementById('report-form');
+            if (reportForm) {
+                reportForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    // Récupère les données du formulaire
+                    const formData = new FormData(reportForm);
+                    const currentUser = getCurrentUser();
+
+                    // Parse the datetime-local input
+                    const dateTimeStr = formData.get('date_time');
+                    const dateObj = new Date(dateTimeStr);
+                    const dateStr = dateObj.toISOString().split('T')[0]; // YYYY-MM-DD
+                    const timeStr = dateObj.toTimeString().slice(0, 5); // HH:MM
+
+                    // Crée un objet de signalement
+                    const crime = {
+                        userId: currentUser.id,
+                        reporterId: currentUser.id,
+                        type: formData.get('type'),
+                        date: dateStr,
+                        heure: timeStr,
+                        location: formData.get('location'),
+                        localisation: formData.get('location'),
+                        description: formData.get('description'),
+                        preuve: formData.get('proof') ? formData.get('proof').name : '',
+                        statut: 'en attente',
+                        status: 'pending',
+                        codeRetrait: '',
+                        retrievalCode: ''
+                    };
+
+                    // Sauvegarde le signalement dans localStorage
+                    try {
+                        saveCrime(crime);
+                        alert('Signalement envoyé avec succès! Un administrateur examinera votre rapport.');
+                        reportForm.reset();
+                    } catch (error) {
+                        console.error('Erreur lors de la sauvegarde du signalement:', error);
+                        alert('Erreur lors de la sauvegarde du signalement. Veuillez réessayer.');
+                    }
+                });
+            }
         });
     </script>
 </body>
